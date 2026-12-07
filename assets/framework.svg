@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1110" width="1200" height="1110" role="img" aria-labelledby="title desc">
+  <title id="title">CoInquiry — A Framework for Collaborative Human-Agent Inquiry</title>
+  <desc id="desc">CoInquiry — A Framework for Collaborative Human-Agent Inquiry. Purpose, the question, connects seven practices: analysis to investigate, veracity to validate, clarity to encode visually, context to interpret, narrative to communicate, counterfactuals to explore alternatives, and reflection to challenge.</desc>
+  <rect width="1200" height="1110" rx="32" fill="#faf9f4"/>
+  <g fill="none" stroke="#416f99" stroke-width="0.8" opacity="0.04"><ellipse cx="1080" cy="95" rx="25" ry="15" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="50" ry="31" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="75" ry="47" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="100" ry="63" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="125" ry="79" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="150" ry="95" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="175" ry="111" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="200" ry="127" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="225" ry="143" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="250" ry="159" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="275" ry="175" transform="rotate(-30 1080 95)"/><ellipse cx="1080" cy="95" rx="300" ry="191" transform="rotate(-30 1080 95)"/></g>
+  <rect x="22" y="22" width="1156" height="1066" rx="23" fill="none" stroke="#cbd6c9"/>
+  <g font-family="IBM Plex Sans, Arial, DejaVu Sans, sans-serif">
+    <g transform="translate(390 72)" fill="none" stroke-width="3.8"><circle cx="-13" r="25" stroke="#416f99"/><circle cx="13" r="25" stroke="#a34828"/><circle r="4" fill="#222a2e" stroke="none"/></g>
+    <text x="440" y="90" font-size="57" font-weight="700" letter-spacing="-1.8" fill="#222a2e">Co<tspan fill="#416f99">Inquiry</tspan></text>
+    <text x="600" y="133" text-anchor="middle" fill="#222a2e" font-size="25">A Framework for Collaborative Human-Agent Inquiry</text>
+    <path d="M90 155H1110" stroke="#ccd2d0"/>
+    <rect x="252" y="177" width="332" height="158" rx="12" fill="#edf2f6" stroke="#9cb3c6" stroke-width="1.4"/>
+    <rect x="616" y="177" width="332" height="158" rx="12" fill="#f8efea" stroke="#caa897" stroke-width="1.4"/>
+    <g text-anchor="middle" fill="#222a2e">
+      <text x="418" y="211" font-size="24" font-weight="700">Researcher</text>
+      <text x="782" y="211" font-size="24" font-weight="700">Agent</text>
+      <text x="418" y="240" font-size="18"><tspan x="418">Intent and judgment</tspan><tspan x="418" dy="23">Domain knowledge</tspan><tspan x="418" dy="23">Values and decisions</tspan><tspan x="418" dy="23">Critical feedback</tspan></text>
+      <text x="782" y="240" font-size="18"><tspan x="782">Research and discovery</tspan><tspan x="782" dy="23">Computational analysis</tspan><tspan x="782" dy="23">Synthesis and modeling</tspan><tspan x="782" dy="23">Visualization</tspan></text>
+    </g>
+    <path d="M418 335V362H782V335 M600 362V395" stroke="#849497" stroke-width="1.6" fill="none"/>
+    <path d="M595 389L600 395L605 389" stroke="#849497" stroke-width="1.6" fill="none"/>
+  </g>
+  <g transform="translate(0 200)">
+  <circle cx="600" cy="495" r="263" fill="none" stroke="#97b1a1" stroke-width="1.5" stroke-dasharray="2 8" opacity=".75"/>
+  <g fill="none" stroke="#7d9e8d" stroke-width="1.65">
+    <path d="M600 495 L600 239"/>
+    <path d="M600 495 L937 355"/>
+    <path d="M600 495 L976 561"/>
+    <path d="M600 495 L789 756"/>
+    <path d="M600 495 L411 756"/>
+    <path d="M600 495 L224 561"/>
+    <path d="M600 495 L263 355"/>
+  </g>
+  <circle cx="600" cy="495" r="132" fill="#dbe9df" fill-opacity=".72" stroke="#9cbbad"/>
+  <circle cx="600" cy="495" r="117" fill="#164e46"/>
+  <g text-anchor="middle" font-family="IBM Plex Sans, Arial, DejaVu Sans, sans-serif">
+    <g transform="translate(600 440)" fill="none" stroke="#bfe1cd" stroke-width="1.6" stroke-linecap="round">
+      <circle r="13"/><circle r="4"/><path d="M0-18v6 M0 12v6 M-18 0h6 M12 0h6"/>
+    </g>
+    <text x="600" y="505" fill="#fffdf4" font-family="IBM Plex Sans, Arial, DejaVu Sans, sans-serif" font-size="49" font-weight="700" letter-spacing="-1">Purpose</text>
+    <text x="600" y="540" fill="#d3eadf" font-size="21">The question</text>
+  </g>
+  <g font-family="IBM Plex Sans, Arial, DejaVu Sans, sans-serif">
+    <g transform="translate(456 195)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fffefa" stroke="#b7c9be" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#e7f0e9"/>
+      <path transform="translate(43 44)" d="M-11 10V2 M-3 10V-5 M5 10V-1 M13 10V-12" fill="none" stroke="#2b6255" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Analysis</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Investigate</text>
+    </g>
+    <g transform="translate(793 311)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fffefa" stroke="#b7c9be" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#e7f0e9"/>
+      <path transform="translate(43 44)" d="M0-13 11-9V0C11 6 6 10 0 13C-6 10-11 6-11 0V-9Z M-5 0l3 3 7-7" fill="none" stroke="#2b6255" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Veracity</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Validate</text>
+    </g>
+    <g transform="translate(832 517)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fffefa" stroke="#b7c9be" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#e7f0e9"/>
+      <path transform="translate(43 44)" d="M-13-5v-7h7 M6-12h7v7 M13 5v7H6 M-6 12h-7V5 M-6 0h12 M0-6v12" fill="none" stroke="#2b6255" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Clarity</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Encode visually</text>
+    </g>
+    <g transform="translate(645 712)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fffefa" stroke="#b7c9be" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#e7f0e9"/>
+      <path transform="translate(43 44)" d="M-13-8l8-4 10 4 8-4v21l-8 4-10-4-8 4Z M-5-12V9 M5-8v21" fill="none" stroke="#2b6255" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Context</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Interpret</text>
+    </g>
+    <g transform="translate(267 712)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fffefa" stroke="#b7c9be" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#e7f0e9"/>
+      <path transform="translate(43 44)" d="M-12-10h24v17H0l-8 6V7h-4Z M-6-4H6 M-6 1h9" fill="none" stroke="#2b6255" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Narrative</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Communicate</text>
+    </g>
+    <g transform="translate(80 517)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fff9f0" stroke="#cea67b" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#f5e1c8"/>
+      <path transform="translate(43 44)" d="M-12 9h5c7 0 6-17 14-17h5 M7-13l5 5-5 5 M-12 9H7 M7 4l5 5-5 5" fill="none" stroke="#925326" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Counterfactuals</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Explore alternatives</text>
+    </g>
+    <g transform="translate(119 311)">
+      <rect y="4" width="288" height="88" rx="18" fill="#193e34" opacity=".065"/>
+      <rect width="288" height="88" rx="18" fill="#fffefa" stroke="#b7c9be" stroke-width="1.4"/>
+      <circle cx="43" cy="44" r="23" fill="#e7f0e9"/>
+      <path transform="translate(43 44)" d="M-10-4a11 11 0 1 1 0 10 M-11-11v8h8 M0-5v6l4 3" fill="none" stroke="#2b6255" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="81" y="39" fill="#18342f" font-size="22" font-weight="700">Reflection</text>
+      <text x="81" y="63" fill="#526763" font-size="16">Challenge</text>
+    </g>
+  </g>
+  </g>
+  </svg>

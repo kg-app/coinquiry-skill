@@ -1,0 +1,3033 @@
+{
+ "meta": {
+  "kicker": "NARRATIVE INQUIRY · RMS TITANIC PASSENGER SAMPLE",
+  "title": "891 passengers, one night: what the manifest records",
+  "lede": "A merged and cleaned passenger file from April 1912, with class, sex, age, fare, family and port of embarkation.",
+  "dataset": "titanic_extended.csv",
+  "author": "Sid Thakur",
+  "year": 2026,
+  "footer_note": "Data: Titanic passenger sample, extended for demonstration",
+  "page_file": "coinquiry-titanic-story.html"
+ },
+ "stats": [
+  {
+   "v": "891",
+   "l": "passengers · 902 rows before cleaning"
+  },
+  {
+   "v": "342 · 38.4%",
+   "l": "survived"
+  }
+ ],
+ "summary": {
+  "headline": "What is in the file",
+  "lead": "One row per passenger, 13 columns, from two merged manifests. 902 rows arrived and 891 remain after cleaning. The first rows are below, then who is in the file, then how far to trust it.",
+  "frame": {
+   "note": "DATA FRAME · FIRST 6 OF 891 ROWS · 8 OF 13 COLUMNS",
+   "grain": "grain: passenger · key: Name + Ticket",
+   "columns": [
+    "Id",
+    "Survived",
+    "Class",
+    "Name",
+    "Sex",
+    "Age",
+    "Fare",
+    "Port"
+   ],
+   "rows": [
+    [
+     1,
+     0,
+     3,
+     "Braund, Mr. Owen Harris",
+     "male",
+     22,
+     "£7.25",
+     "S"
+    ],
+    [
+     2,
+     1,
+     1,
+     "Cumings, Mrs. John Bradley (Florence Briggs Thayer)",
+     "female",
+     38,
+     "£71.28",
+     "C"
+    ],
+    [
+     3,
+     1,
+     3,
+     "Heikkinen, Miss. Laina",
+     "female",
+     26,
+     "£7.93",
+     "S"
+    ],
+    [
+     4,
+     1,
+     1,
+     "Futrelle, Mrs. Jacques Heath (Lily May Peel)",
+     "female",
+     35,
+     "£53.10",
+     "S"
+    ],
+    [
+     5,
+     0,
+     3,
+     "Allen, Mr. William Henry",
+     "male",
+     35,
+     "£8.05",
+     "S"
+    ],
+    [
+     6,
+     0,
+     3,
+     "Moran, Mr. James",
+     "male",
+     null,
+     "£8.46",
+     "Q"
+    ]
+   ]
+  },
+  "split": {
+   "pct": 38.4,
+   "yes": "342 survived · 38.4%",
+   "no": "549 did not"
+  },
+  "minis": [
+   {
+    "title": "Class",
+    "sub": "3 ticket classes",
+    "rows": [
+     {
+      "l": "1st",
+      "v": 216
+     },
+     {
+      "l": "2nd",
+      "v": 184
+     },
+     {
+      "l": "3rd",
+      "v": 491
+     }
+    ]
+   },
+   {
+    "title": "Sex",
+    "sub": "after spelling fixes",
+    "rows": [
+     {
+      "l": "Women",
+      "v": 314
+     },
+     {
+      "l": "Men",
+      "v": 577
+     }
+    ]
+   },
+   {
+    "title": "Port of embarkation",
+    "sub": "S Southampton · C Cherbourg · Q Queenstown",
+    "rows": [
+     {
+      "l": "S",
+      "v": 644
+     },
+     {
+      "l": "C",
+      "v": 168
+     },
+     {
+      "l": "Q",
+      "v": 77
+     },
+     {
+      "l": "Missing",
+      "v": 2,
+      "hot": true
+     }
+    ]
+   }
+  ],
+  "hist": {
+   "title": "Age",
+   "sub": "10-year bins · 714 known",
+   "bins": [
+    {
+     "l": "≤10",
+     "v": 64
+    },
+    {
+     "l": "20",
+     "v": 115
+    },
+    {
+     "l": "30",
+     "v": 230
+    },
+    {
+     "l": "40",
+     "v": 155
+    },
+    {
+     "l": "50",
+     "v": 86
+    },
+    {
+     "l": "60",
+     "v": 42
+    },
+    {
+     "l": "70",
+     "v": 16
+    },
+    {
+     "l": "80",
+     "v": 6
+    }
+   ],
+   "note": "177 ages missing (19.9%)"
+  },
+  "quality": {
+   "grade": "D",
+   "blurb": "Grade follows the least complete column. Cabin is 22.9% filled, so the whole file is D. Each question is graded on its own columns instead (A–C).",
+   "columns": [
+    {
+     "n": "Survived",
+     "p": 100
+    },
+    {
+     "n": "Pclass",
+     "p": 100
+    },
+    {
+     "n": "Name",
+     "p": 100
+    },
+    {
+     "n": "Sex",
+     "p": 100
+    },
+    {
+     "n": "Age",
+     "p": 80.1
+    },
+    {
+     "n": "SibSp",
+     "p": 100
+    },
+    {
+     "n": "Parch",
+     "p": 100
+    },
+    {
+     "n": "Ticket",
+     "p": 100
+    },
+    {
+     "n": "Fare",
+     "p": 100
+    },
+    {
+     "n": "Cabin",
+     "p": 22.9
+    },
+    {
+     "n": "Embarked",
+     "p": 99.8
+    },
+    {
+     "n": "Source",
+     "p": 100
+    }
+   ],
+   "checks": [
+    {
+     "label": "Original",
+     "complete": 22.9,
+     "valid": 99.7,
+     "unique": 98.8,
+     "fresh": "n/a",
+     "grade": "D"
+    },
+    {
+     "label": "Cleaned",
+     "complete": 22.9,
+     "valid": 100,
+     "unique": 100,
+     "fresh": "n/a",
+     "grade": "D"
+    }
+   ]
+  },
+  "cleaning": {
+   "rows": [
+    {
+     "a": "Fare units",
+     "n": 241,
+     "t": "Manifest B fares in shillings; ÷ 20",
+     "semantic": true
+    },
+    {
+     "a": "Sex spellings",
+     "n": 30,
+     "t": "M, MALE, Female␣ … normalised"
+    },
+    {
+     "a": "Duplicates",
+     "n": 11,
+     "t": "Name + Ticket repeated; dropped"
+    },
+    {
+     "a": "Age sentinels",
+     "n": 9,
+     "t": "−1 and 999 → missing"
+    },
+    {
+     "a": "Port case",
+     "n": 6,
+     "t": "c, s → C, S"
+    }
+   ],
+   "found_by": "Found by the profiler (spellings, sentinels, duplicates, port case) and by semantic review (fare units, which the profiler missed)."
+  },
+  "gaps": "No date column, so no change over time. No benchmark. Fares are per ticket, not per person. Crew are not in the file.",
+  "demo_note": "Demo note: synthetic data issues were added to the public Titanic training file. Cleaning reverses them exactly, checked against the original."
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "parent": null,
+   "text": "Who survived the sinking?",
+   "scope": [
+    "Survived",
+    "Sex",
+    "Pclass"
+   ],
+   "grade": "A",
+   "answer": "Sex mattered most and class came next. The class gap is mostly a gap among women.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Sex mattered most; class came next.",
+     "text": "74.2% of women survived against 18.9% of men. By class, 63.0% of first-class passengers survived, 47.3% of second and 24.2% of third. The dashed line marks the overall rate, 38.4%.",
+     "chips": [
+      {
+       "t": "n = 891",
+       "kind": "n"
+      },
+      {
+       "t": "baseline 38.4%",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Survival rate by sex and by class (%)",
+      "caption": "n = 891. All bars share one scale.",
+      "o": {
+       "items": [
+        {
+         "l": "Women (314)",
+         "v": 74.2,
+         "vl": "74.2%"
+        },
+        {
+         "l": "Men (577)",
+         "v": 18.9,
+         "vl": "18.9%"
+        },
+        {
+         "l": "1st class (216)",
+         "v": 63,
+         "vl": "63.0%",
+         "c": "mid"
+        },
+        {
+         "l": "2nd class (184)",
+         "v": 47.3,
+         "vl": "47.3%",
+         "c": "mid"
+        },
+        {
+         "l": "3rd class (491)",
+         "v": 24.2,
+         "vl": "24.2%",
+         "c": "mid"
+        }
+       ],
+       "max": 100,
+       "ticks": [
+        0,
+        25,
+        50,
+        75,
+        100
+       ],
+       "ref": {
+        "v": 38.4,
+        "t": "overall 38.4%"
+       }
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "The class gap is mostly a gap among women.",
+     "text": "First- and second-class women almost all survived (96.8% and 92.1%). Third-class women survived at 50.0%. Among men, the class gap is smaller and uneven: 36.9%, 15.7% and 13.5%.",
+     "chips": [
+      {
+       "t": "6 cells, n = 76–347",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Survival by class, women vs men (%)",
+      "caption": "Each row is a class.",
+      "o": {
+       "la": "Women",
+       "lb": "Men",
+       "unit": "%",
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ],
+       "rows": [
+        {
+         "l": "1st class",
+         "a": 96.8,
+         "b": 36.9
+        },
+        {
+         "l": "2nd class",
+         "a": 92.1,
+         "b": 15.7
+        },
+        {
+         "l": "3rd class",
+         "a": 50,
+         "b": 13.5
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Third class was the majority, and mostly men.",
+     "text": "491 of 891 passengers (55%) travelled third class and 577 (65%) were men. Third-class men were the largest single group (347) and among the least likely to survive. External context, to verify: about 1,300 passengers and 900 crew were aboard; this file samples 891 passengers and no crew.",
+     "chips": [
+      {
+       "t": "external: verify",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Passengers by class and sex (count)",
+      "caption": "The overall rate is pulled down by the size of the third-class male group.",
+      "o": {
+       "items": [
+        {
+         "l": "1st · women",
+         "v": 94
+        },
+        {
+         "l": "2nd · women",
+         "v": 76
+        },
+        {
+         "l": "3rd · women",
+         "v": 144
+        },
+        {
+         "l": "1st · men",
+         "v": 122,
+         "c": "sec"
+        },
+        {
+         "l": "2nd · men",
+         "v": 108,
+         "c": "sec"
+        },
+        {
+         "l": "3rd · men",
+         "v": 347,
+         "hot": true
+        }
+       ],
+       "max": 360,
+       "ticks": [
+        0,
+        100,
+        200,
+        300
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "Two cells break the pattern.",
+     "text": "Third-class women survived at 50.0%, far below the 92–97% of other women. First-class men survived at 36.9%, more than twice the rate of second-class men (15.7%). Neither is a data error, and both deserve their own question.",
+     "chips": [
+      {
+       "t": "signal: exception",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "range",
+      "title": "Survival by cell (%), anomalies in rust",
+      "caption": "Observed rates only; intervals follow in the next beat.",
+      "o": {
+       "min": 0,
+       "max": 100,
+       "showCI": false,
+       "items": [
+        {
+         "l": "1st women",
+         "p": 96.8,
+         "ci": [
+          96.8,
+          96.8
+         ]
+        },
+        {
+         "l": "2nd women",
+         "p": 92.1,
+         "ci": [
+          92.1,
+          92.1
+         ]
+        },
+        {
+         "l": "3rd women",
+         "p": 50,
+         "ci": [
+          50,
+          50
+         ],
+         "hot": true
+        },
+        {
+         "l": "1st men",
+         "p": 36.9,
+         "ci": [
+          36.9,
+          36.9
+         ],
+         "hot": true
+        },
+        {
+         "l": "2nd men",
+         "p": 15.7,
+         "ci": [
+          15.7,
+          15.7
+         ]
+        },
+        {
+         "l": "3rd men",
+         "p": 13.5,
+         "ci": [
+          13.5,
+          13.5
+         ]
+        }
+       ],
+       "annos": [
+        {
+         "t": "half of 3rd-class women died",
+         "x": 340,
+         "y": 54
+        },
+        {
+         "t": "2.3× 2nd-class men",
+         "x": 300,
+         "y": 112
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Cells are large enough; the data needed repairs first.",
+     "text": "The 95% intervals stay within about ±9 points even for the smallest cell (2nd-class women, n = 76). Before any of this, 30 Sex values used variant spellings (M, MALE, Female␣, FEMALE) and 11 Manifest B passengers appeared twice. Both were fixed, logged and re-profiled.",
+     "chips": [
+      {
+       "t": "30 Sex variants fixed",
+       "kind": "d"
+      },
+      {
+       "t": "11 duplicates removed",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "range",
+      "title": "95% intervals by cell (Wilson)",
+      "caption": "Dot = observed rate; line = 95% interval.",
+      "o": {
+       "min": 0,
+       "max": 100,
+       "L": 110,
+       "items": [
+        {
+         "l": "1st women",
+         "k": 91,
+         "n": 94
+        },
+        {
+         "l": "2nd women",
+         "k": 70,
+         "n": 76
+        },
+        {
+         "l": "3rd women",
+         "k": 72,
+         "n": 144
+        },
+        {
+         "l": "1st men",
+         "k": 45,
+         "n": 122
+        },
+        {
+         "l": "2nd men",
+         "k": 17,
+         "n": 108
+        },
+        {
+         "l": "3rd men",
+         "k": 47,
+         "n": 347
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "If third class had first-class odds, about 148 more would have lived.",
+     "text": "Applying first-class survival rates for each sex to the 491 third-class passengers gives about 267 survivors instead of the observed 119. This is conditional arithmetic. It holds sex mix fixed and says nothing about lifeboat access, location on the ship, or cause.",
+     "chips": [
+      {
+       "t": "conditional",
+       "kind": "s"
+      },
+      {
+       "t": "no causal basis",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Third-class survivors: observed vs conditional",
+      "caption": "Hatched = hypothetical. No probability or causal effect is implied.",
+      "o": {
+       "max": 300,
+       "ticks": [
+        0,
+        100,
+        200,
+        300
+       ],
+       "items": [
+        {
+         "l": "Observed",
+         "v": 119
+        },
+        {
+         "l": "At 1st-class rates by sex",
+         "v": 267.4,
+         "vl": "≈267",
+         "hatch": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "The strongest objection is location, which this file cannot test.",
+     "text": "Someone could say class and sex are only stand-ins for where passengers were on the ship and how near they were to a lifeboat. The data has no deck or boat-station column, so that reading cannot be ruled out here.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: class and sex may be proxies for position on the ship.",
+       "Rests on: survival being driven by the traits recorded, not by unrecorded location.",
+       "Would overturn it: deck or lifeboat-station data showing survivors cluster by location once class and sex are held fixed."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "Every survival comparison needs sex in it.",
+     "text": "Class effects are real but uneven. Any claim about class, fare or port should be split by sex, or it will mostly measure who was a woman.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "74.2%",
+        "l": "women survived"
+       },
+       {
+        "v": "18.9%",
+        "l": "men survived"
+       },
+       {
+        "v": "50.0%",
+        "l": "3rd-class women, the outlier cell"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Where on the ship passengers were, and how close to lifeboats, is not in this file.",
+    "Crew are not in the file, so these are passenger rates only."
+   ]
+  },
+  {
+   "id": "Q1.1",
+   "parent": "Q1",
+   "text": "Did \"children first\" hold in every class?",
+   "scope": [
+    "Survived",
+    "Age",
+    "Pclass"
+   ],
+   "grade": "C",
+   "approved": true,
+   "answer": "In first and second class, yes. In third class fewer than half of children survived, and one in five ages is missing.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "In first and second class, yes. In third, fewer than half of children survived.",
+     "text": "Children under 13 survived at 100% in second class (17 of 17) and 75% in first (3 of 4). In third class, 20 of 48 survived (41.7%), still twice the third-class adult rate of 21.2%.",
+     "chips": [
+      {
+       "t": "n children = 69",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Survival, children (under 13) vs age 13+ (%)",
+      "caption": "Passengers without a recorded age are excluded here; see the uncertainty beat.",
+      "o": {
+       "la": "Children",
+       "lb": "Age 13+",
+       "unit": "%",
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ],
+       "rows": [
+        {
+         "l": "1st (4 / 182)",
+         "a": 75,
+         "b": 65.4
+        },
+        {
+         "l": "2nd (17 / 156)",
+         "a": 100,
+         "b": 42.3
+        },
+        {
+         "l": "3rd (48 / 307)",
+         "a": 41.7,
+         "b": 21.2,
+         "hotA": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "Survival by age is U-shaped, not a clean \"children first\".",
+     "text": "Under-6s survived at 70.5%. Ages 6–12 fell to 36.0%, below teenagers (47.7%) and adults aged 30–44 (42.3%). Passengers over 60 survived at 26.9%.",
+     "chips": [
+      {
+       "t": "n = 714",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Survival by age band (%)",
+      "caption": "714 passengers with a recorded age.",
+      "o": {
+       "max": 80,
+       "ticks": [
+        0,
+        20,
+        40,
+        60,
+        80
+       ],
+       "unit": "%",
+       "items": [
+        {
+         "l": "0–5 (44)",
+         "v": 70.5
+        },
+        {
+         "l": "6–12 (25)",
+         "v": 36,
+         "hot": true
+        },
+        {
+         "l": "13–17 (44)",
+         "v": 47.7
+        },
+        {
+         "l": "18–29 (271)",
+         "v": 35.1
+        },
+        {
+         "l": "30–44 (215)",
+         "v": 42.3
+        },
+        {
+         "l": "45–59 (89)",
+         "v": 40.4
+        },
+        {
+         "l": "60–80 (26)",
+         "v": 26.9
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Most children were in third class.",
+     "text": "Of 69 children with a recorded age, 48 (70%) travelled third class, 17 second and 4 first. A class-blind \"children survived\" figure is mostly a third-class figure.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Children under 13 by class (count)",
+      "caption": "Known ages only.",
+      "o": {
+       "items": [
+        {
+         "l": "1st class",
+         "v": 4
+        },
+        {
+         "l": "2nd class",
+         "v": 17
+        },
+        {
+         "l": "3rd class",
+         "v": 48,
+         "hot": true
+        }
+       ],
+       "max": 50,
+       "ticks": [
+        0,
+        25,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "Age outliers: a five-month-old, and an 80-year-old who may not be.",
+     "text": "Youngest record: 0.42 years (third class, survived). Oldest: Mr Algernon Barkworth, listed as 80, first class, survived. External sources give a younger age, so this may be a source error (to verify). The profiler also flagged ages 70–74; those look genuine.",
+     "chips": [
+      {
+       "t": "external: verify",
+       "kind": "x"
+      },
+      {
+       "t": "profiler: outlier",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "box",
+      "title": "Age by class: quartiles and extremes",
+      "caption": "Box = middle half; tick = median; rust = extremes discussed.",
+      "o": {
+       "min": 0,
+       "max": 85,
+       "ticks": [
+        0,
+        20,
+        40,
+        60,
+        80
+       ],
+       "items": [
+        {
+         "l": "1st (186)",
+         "q": [
+          0.92,
+          27,
+          37,
+          49,
+          80
+         ],
+         "marks": [
+          {
+           "v": 80,
+           "t": "80: verify",
+           "left": true
+          }
+         ]
+        },
+        {
+         "l": "2nd (173)",
+         "q": [
+          0.67,
+          23,
+          29,
+          36,
+          70
+         ]
+        },
+        {
+         "l": "3rd (355)",
+         "q": [
+          0.42,
+          18,
+          24,
+          32,
+          74
+         ],
+         "marks": [
+          {
+           "v": 0.42,
+           "t": "0.42 yrs"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Grade C: one in five ages is missing, and not at random.",
+     "text": "177 ages are missing (19.9%): 27.7% in third class, 13.9% in first and 6.0% in second. Passengers without an age survived at 29.4% against 40.6% for those with one, so leaving them out biases every age result. Nine placeholder ages (−1 and 999) were converted to missing. First-class children: n = 4, interval 30–95%.",
+     "chips": [
+      {
+       "t": "9 sentinels → missing",
+       "kind": "d"
+      },
+      {
+       "t": "Grade C gate",
+       "kind": "d"
+      },
+      {
+       "t": "signal: not random",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Share of ages missing, by class (%)",
+      "caption": "Missingness is concentrated where survival was lowest.",
+      "o": {
+       "items": [
+        {
+         "l": "1st (30 of 216)",
+         "v": 13.9,
+         "vl": "13.9%"
+        },
+        {
+         "l": "2nd (11 of 184)",
+         "v": 6,
+         "vl": "6.0%"
+        },
+        {
+         "l": "3rd (136 of 491)",
+         "v": 27.7,
+         "vl": "27.7%",
+         "hot": true
+        }
+       ],
+       "max": 30,
+       "ticks": [
+        0,
+        10,
+        20,
+        30
+       ],
+       "L": 140
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "If third-class children had second-class odds: 28 more survivors.",
+     "text": "Every second-class child survived. Applied to the 48 third-class children with known ages, 48 would have survived instead of 20. Treat it as an upper bound: second class has only 17 children, and 136 third-class ages are unknown.",
+     "chips": [
+      {
+       "t": "conditional",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Third-class children who survived: observed vs conditional",
+      "caption": "Hatched = hypothetical upper bound.",
+      "o": {
+       "max": 50,
+       "ticks": [
+        0,
+        25,
+        50
+       ],
+       "items": [
+        {
+         "l": "Observed",
+         "v": 20
+        },
+        {
+         "l": "At 2nd-class child rate",
+         "v": 48,
+         "hatch": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "The third-class child rate leans on ages we only partly have.",
+     "text": "Missing ages are not random: they are commonest in third class, and passengers without an age survived at 29.4% against 40.6% for those with one. If many of the 136 unknown third-class ages were children, the child rate would move.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: the 20 of 48 rate may not describe all third-class children.",
+       "Rests on: the known ages being typical of the missing ones.",
+       "Would overturn it: a passenger register that fills in the missing ages and shows a different child survival rate."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "\"Children first\" is a class-conditional claim.",
+     "text": "It held in first and second class. In third class it held only relative to adults. Any age claim here carries Grade C because of missing ages.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "100%",
+        "l": "2nd-class children (17)"
+       },
+       {
+        "v": "41.7%",
+        "l": "3rd-class children (48)"
+       },
+       {
+        "v": "19.9%",
+        "l": "ages missing"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Missing ages are concentrated in third class, so every age estimate here is a lower bound on uncertainty.",
+    "A cleaner age field would come from matching names to a passenger register."
+   ]
+  },
+  {
+   "id": "Q1.2",
+   "parent": "Q1",
+   "text": "Does title refine the sex effect?",
+   "scope": [
+    "Survived",
+    "Name",
+    "Pclass"
+   ],
+   "grade": "A",
+   "answer": "Yes. Boys (\"Master\") survived at 57.5%, men (\"Mr\") at 15.7%, and all six clergymen died.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Boys survived at nearly four times the rate of men.",
+     "text": "Title extracted from Name: Mrs 79.4%, Miss 70.3%, Master (boys) 57.5%, other titles 34.8%, Mr 15.7%.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Survival by title (%)",
+      "caption": "Mlle and Ms grouped with Miss; Mme with Mrs.",
+      "o": {
+       "items": [
+        {
+         "l": "Mrs (126)",
+         "v": 79.4,
+         "vl": "79.4%"
+        },
+        {
+         "l": "Miss (185)",
+         "v": 70.3,
+         "vl": "70.3%"
+        },
+        {
+         "l": "Master (40)",
+         "v": 57.5,
+         "vl": "57.5%",
+         "hot": true
+        },
+        {
+         "l": "Other (23)",
+         "v": 34.8,
+         "vl": "34.8%",
+         "c": "sec"
+        },
+        {
+         "l": "Mr (517)",
+         "v": 15.7,
+         "vl": "15.7%"
+        }
+       ],
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "Title separates boys from men, and class still splits boys.",
+     "text": "Median age: Master 3.5, Mr 30. First- and second-class Masters all survived (3 and 9). Third-class Masters: 39.3% (28).",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Masters (boys) surviving, by class (%)",
+      "caption": "Small groups in 1st and 2nd class.",
+      "o": {
+       "items": [
+        {
+         "l": "1st (3)",
+         "v": 100,
+         "vl": "100%"
+        },
+        {
+         "l": "2nd (9)",
+         "v": 100,
+         "vl": "100%"
+        },
+        {
+         "l": "3rd (28)",
+         "v": 39.3,
+         "vl": "39.3%",
+         "hot": true
+        }
+       ],
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Title is a proxy for age and marital status.",
+     "text": "Mr 517, Miss 185, Mrs 126, Master 40, other 23. \"Miss\" mixes girls and unmarried women.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Passengers by title (count)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "Mr",
+         "v": 517
+        },
+        {
+         "l": "Miss",
+         "v": 185
+        },
+        {
+         "l": "Mrs",
+         "v": 126
+        },
+        {
+         "l": "Master",
+         "v": 40
+        },
+        {
+         "l": "Other",
+         "v": 23
+        }
+       ],
+       "max": 550,
+       "ticks": [
+        0,
+        250,
+        500
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "All six clergymen died.",
+     "text": "Other titles include Rev (6, none survived), Dr (7, 3 survived) and nobility (a Countess, Sir, Lady). Small groups, but a striking exception.",
+     "chips": [
+      {
+       "t": "small n",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Selected other titles, survival (%)",
+      "caption": "n = 6 and 7.",
+      "o": {
+       "items": [
+        {
+         "l": "Rev (6)",
+         "v": 0,
+         "vl": "0%",
+         "hot": true
+        },
+        {
+         "l": "Dr (7)",
+         "v": 42.9,
+         "vl": "42.9%"
+        }
+       ],
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Titles can fill missing ages, with care.",
+     "text": "Missing ages by title: Mr 119, Miss 36, Mrs 17, Master 4. Imputing from title adds its own error, especially for \"Miss\".",
+     "chips": [
+      {
+       "t": "imputation risk",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Missing ages by title (count)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "Mr",
+         "v": 119
+        },
+        {
+         "l": "Miss",
+         "v": 36,
+         "hot": true
+        },
+        {
+         "l": "Mrs",
+         "v": 17
+        },
+        {
+         "l": "Master",
+         "v": 4
+        }
+       ],
+       "max": 130,
+       "ticks": [
+        0,
+        50,
+        100
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "Treat boys as men and about 17 fewer survive.",
+     "text": "Applying the Mr rate (15.7%) to the 40 Masters gives about 6 survivors, against 23 observed.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Masters surviving: observed vs at the Mr rate",
+      "caption": "Hatched = hypothetical.",
+      "o": {
+       "max": 25,
+       "ticks": [
+        0,
+        10,
+        20
+       ],
+       "items": [
+        {
+         "l": "Observed",
+         "v": 23
+        },
+        {
+         "l": "At Mr rate",
+         "v": 6.3,
+         "vl": "≈6",
+         "hatch": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "A title is a hint about age, not a measurement of it.",
+     "text": "'Master' is read as 'boy', but only 40 passengers carry it, and a boy without the title would be counted among the men. The 57.5% rests on a small group read from a text field.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: 'Master' may miss some boys and include some older males.",
+       "Rests on: the title matching age consistently, with n = 40.",
+       "Would overturn it: a register with true ages showing boys outside this title, or Masters who were not boys."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "\"Sex\" in the first question hides an age effect among males.",
+     "text": "Use title, not just sex, when modelling survival.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "57.5%",
+        "l": "boys (Master)"
+       },
+       {
+        "v": "15.7%",
+        "l": "men (Mr)"
+       },
+       {
+        "v": "0 of 6",
+        "l": "clergy survived"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Titles could fill missing ages, but \"Miss\" mixes girls and unmarried women."
+   ]
+  },
+  {
+   "id": "Q2",
+   "parent": null,
+   "text": "Did paying more buy survival, beyond class?",
+   "scope": [
+    "Survived",
+    "Fare",
+    "Pclass",
+    "Source"
+   ],
+   "grade": "A",
+   "answer": "Only in first class, and less than it first appears once shared tickets are counted.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Only in first class, and less than it first appears.",
+     "text": "Within first class, the top half of fares survived at 74.1% against 46.3% for the cheapest quarter. In second class the pattern is uneven. In third class it is flat, 22–29%.",
+     "chips": [
+      {
+       "t": "n per cell 46–123",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "lines",
+      "title": "Survival by fare quartile within class (%)",
+      "caption": "Quartiles are computed separately inside each class.",
+      "o": {
+       "xl": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+       ],
+       "min": 0,
+       "max": 80,
+       "ticks": [
+        0,
+        20,
+        40,
+        60,
+        80
+       ],
+       "series": [
+        {
+         "name": "1st",
+         "v": [
+          46.3,
+          57.4,
+          74.1,
+          74.1
+         ]
+        },
+        {
+         "name": "2nd",
+         "v": [
+          34.8,
+          37,
+          65.2,
+          52.2
+         ],
+         "c": "ink"
+        },
+        {
+         "name": "3rd",
+         "v": [
+          22.8,
+          22,
+          23.8,
+          28.5
+         ],
+         "c": "sec"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "Fare’s link to survival mostly disappears inside each class.",
+     "text": "Across all passengers, the fare–survival correlation is 0.26. Within class it falls to 0.19 (first), 0.10 (second) and 0.00 (third). Most of fare’s apparent effect is class.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Correlation of fare with survival",
+      "caption": "Point-biserial r; descriptive only.",
+      "o": {
+       "items": [
+        {
+         "l": "All passengers",
+         "v": 0.257,
+         "vl": "0.26"
+        },
+        {
+         "l": "Within 1st",
+         "v": 0.191,
+         "vl": "0.19",
+         "c": "mid"
+        },
+        {
+         "l": "Within 2nd",
+         "v": 0.099,
+         "vl": "0.10",
+         "c": "mid"
+        },
+        {
+         "l": "Within 3rd",
+         "v": 0.001,
+         "vl": "0.00",
+         "c": "mid"
+        }
+       ],
+       "max": 0.3,
+       "ticks": [
+        0,
+        0.1,
+        0.2,
+        0.3
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "A first-class ticket cost about seven times a third-class one.",
+     "text": "Median fares: £60.29 first, £14.25 second, £8.05 third. Fares are per ticket, not per person: 38.6% of passengers shared a ticket with someone else.",
+     "chips": [
+      {
+       "t": "38.6% share a ticket",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Median fare by class (£)",
+      "caption": "Per ticket, in pounds after the Manifest B unit fix.",
+      "o": {
+       "items": [
+        {
+         "l": "1st class",
+         "v": 60.29,
+         "vl": "£60.29"
+        },
+        {
+         "l": "2nd class",
+         "v": 14.25,
+         "vl": "£14.25"
+        },
+        {
+         "l": "3rd class",
+         "v": 8.05,
+         "vl": "£8.05"
+        }
+       ],
+       "max": 70,
+       "ticks": [
+        0,
+        20,
+        40,
+        60
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "£512 tickets, £0 tickets, and a second-class kink.",
+     "text": "Three passengers on ticket PC 17755 paid £512.33, the maximum, and all three survived. Fifteen paid £0, including \"LINE\" tickets; one survived. In second class, the top quarter (52.2%) survived less often than the third quarter (65.2%).",
+     "chips": [
+      {
+       "t": "signal: exception",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "box",
+      "title": "Fares by class: quartiles and extremes (√ scale)",
+      "caption": "Square-root scale so all three classes are visible.",
+      "o": {
+       "min": 0,
+       "max": 520,
+       "sqrt": true,
+       "pre": "£",
+       "ticks": [
+        0,
+        10,
+        50,
+        100,
+        250,
+        500
+       ],
+       "items": [
+        {
+         "l": "1st (216)",
+         "q": [
+          0,
+          30.92,
+          60.29,
+          93.5,
+          512.33
+         ],
+         "marks": [
+          {
+           "v": 512.33,
+           "t": "£512 ×3",
+           "left": true
+          }
+         ]
+        },
+        {
+         "l": "2nd (184)",
+         "q": [
+          0,
+          13,
+          14.25,
+          26,
+          73.5
+         ]
+        },
+        {
+         "l": "3rd (491)",
+         "q": [
+          0,
+          7.75,
+          8.05,
+          15.5,
+          69.55
+         ],
+         "marks": [
+          {
+           "v": 0,
+           "t": "15 at £0"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Manifest B priced fares in shillings, and the profiler missed it.",
+     "text": "Manifest B fares had a median of 260 against 15.05 in Manifest A: 20 times higher, the shilling-to-pound ratio. Uncorrected, the mean fare is 210.71; corrected, 32.20. The profiler only screens the first four numeric columns for outliers, so Fare was never checked; semantic review caught it. Quartile cells have n = 46–123.",
+     "chips": [
+      {
+       "t": "unit error: 241 rows",
+       "kind": "d"
+      },
+      {
+       "t": "missed by profiler",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Median fare by manifest: raw vs corrected",
+      "caption": "Corrected = Manifest B ÷ 20.",
+      "o": {
+       "la": "Raw file",
+       "lb": "Corrected",
+       "max": 280,
+       "ticks": [
+        0,
+        100,
+        200
+       ],
+       "rows": [
+        {
+         "l": "Manifest A",
+         "a": 15.05,
+         "b": 15.05
+        },
+        {
+         "l": "Manifest B",
+         "a": 260,
+         "b": 13,
+         "hotA": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "Lift the cheapest first-class quarter to the top quarter’s rate: about 15 more survivors.",
+     "text": "The 54 cheapest first-class passengers survived at 46.3% (25). At the top quarter’s 74.1%, 40 would have. This is arithmetic on observed rates, not an estimate of what a better ticket would do: fare did not cause the difference.",
+     "chips": [
+      {
+       "t": "conditional",
+       "kind": "s"
+      },
+      {
+       "t": "no causal basis",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Cheapest first-class quarter: observed vs conditional survivors",
+      "caption": "Hatched = hypothetical. No causal effect is implied.",
+      "o": {
+       "max": 50,
+       "ticks": [
+        0,
+        25,
+        50
+       ],
+       "items": [
+        {
+         "l": "Observed",
+         "v": 25
+        },
+        {
+         "l": "At top-quarter rate",
+         "v": 40,
+         "hatch": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "Fare may be measuring something other than wealth.",
+     "text": "Within first class, a higher fare may mean a bigger cabin, a bigger group or a different deck, not just more money. The answer therefore describes a pattern in fare, and the follow-on checks one reason it may mislead.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: 'wealth' is a label for fare, and fare mixes price with group size and cabin.",
+       "Rests on: fare standing in for status within a class.",
+       "Would overturn it: cabin or deck data (77% missing here) showing survival tracks location, not fare."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "Fare adds little beyond class.",
+     "text": "Treat \"wealth bought survival\" as a first-class, family-confounded pattern, not a general rule.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "0.00",
+        "l": "fare–survival r in 3rd class"
+       },
+       {
+        "v": "×20",
+        "l": "Manifest B unit error fixed"
+       },
+       {
+        "v": "+15",
+        "l": "conditional survivors, cheapest 1st-class quarter"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Cabin deck is 77% missing, so any question about location on the ship would start at Grade D."
+   ]
+  },
+  {
+   "id": "Q2.1",
+   "parent": "Q2",
+   "text": "Is fare per person a fairer measure of wealth?",
+   "scope": [
+    "Survived",
+    "Fare",
+    "Ticket",
+    "Pclass"
+   ],
+   "grade": "A",
+   "answer": "Counted per person, the first-class fare gradient is about half as steep, and no longer separates from noise.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Per person, first-class survival still rises with fare, but half as steeply.",
+     "text": "Dividing each ticket’s fare by the number of passengers on it narrows the first-class gap between the cheapest and dearest quarter from 28 points to 15.",
+     "chips": [
+      {
+       "t": "specification check",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "lines",
+      "title": "First class: survival by fare quartile, per ticket vs per person (%)",
+      "caption": "Quartiles inside first class (n = 54 each).",
+      "o": {
+       "xl": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+       ],
+       "min": 40,
+       "max": 80,
+       "ticks": [
+        40,
+        60,
+        80
+       ],
+       "series": [
+        {
+         "name": "per ticket",
+         "v": [
+          46.3,
+          57.4,
+          74.1,
+          74.1
+         ]
+        },
+        {
+         "name": "per person",
+         "v": [
+          57.4,
+          63,
+          59.3,
+          72.2
+         ],
+         "hot": true,
+         "dash": true,
+         "dy": 12
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "The fare–survival link inside first class halves.",
+     "text": "Within first class, the correlation falls from 0.19 per ticket to 0.09 per person. In second class it rises slightly (0.10 to 0.15); in third it stays at zero.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Correlation of fare with survival, within class",
+      "caption": "Point-biserial r; descriptive only.",
+      "o": {
+       "la": "Per ticket",
+       "lb": "Per person",
+       "max": 0.25,
+       "ticks": [
+        0,
+        0.1,
+        0.2
+       ],
+       "rows": [
+        {
+         "l": "1st class",
+         "a": 0.19,
+         "b": 0.09
+        },
+        {
+         "l": "2nd class",
+         "a": 0.1,
+         "b": 0.15
+        },
+        {
+         "l": "3rd class",
+         "a": 0,
+         "b": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Over half of first-class passengers shared a ticket.",
+     "text": "Shared tickets: 55.1% of first class, 41.8% of second, 30.1% of third. Median fare per person is £35.25 in first class (£60.29 per ticket), £13.00 in second and £7.85 in third.",
+     "chips": [
+      {
+       "t": "681 distinct tickets",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Passengers sharing a ticket, by class (%)",
+      "caption": "Ticket groups range from 1 to 7 people.",
+      "o": {
+       "items": [
+        {
+         "l": "1st class",
+         "v": 55.1,
+         "vl": "55.1%"
+        },
+        {
+         "l": "2nd class",
+         "v": 41.8,
+         "vl": "41.8%"
+        },
+        {
+         "l": "3rd class",
+         "v": 30.1,
+         "vl": "30.1%"
+        }
+       ],
+       "max": 70,
+       "ticks": [
+        0,
+        25,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "The most expensive tickets per person went to men who died.",
+     "text": "Per person, the dearest fares were £221.78 (Mr Farthing) and £211.50 (Mr Widener), both travelling alone, both lost. The £512.33 ticket shared by three works out to £170.78 each, and all three survived.",
+     "chips": [
+      {
+       "t": "signal: exception",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Highest fares per person (£)",
+      "caption": "Rust = did not survive.",
+      "o": {
+       "L": 160,
+       "items": [
+        {
+         "l": "Farthing (alone)",
+         "v": 221.8,
+         "vl": "£221.78",
+         "hot": true
+        },
+        {
+         "l": "Widener (alone)",
+         "v": 211.5,
+         "vl": "£211.50",
+         "hot": true
+        },
+        {
+         "l": "Ward (ticket of 3)",
+         "v": 170.8,
+         "vl": "£170.78"
+        },
+        {
+         "l": "Cardeza (ticket of 3)",
+         "v": 170.8,
+         "vl": "£170.78"
+        }
+       ],
+       "max": 260,
+       "ticks": [
+        0,
+        100,
+        200
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Quartiles overlap heavily, and ticket-sharing is a proxy.",
+     "text": "With 54 passengers per quartile, the intervals for the cheapest and dearest quarter overlap (44–70% and 59–82%). Splitting a fare equally assumes everyone on a ticket paid the same, which servants and companions break. 15 tickets are £0.",
+     "chips": [
+      {
+       "t": "equal-split assumption",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "range",
+      "title": "First class, per person: 95% intervals by fare quartile",
+      "caption": "Wilson intervals; n = 54 per quartile.",
+      "o": {
+       "min": 20,
+       "max": 100,
+       "L": 110,
+       "items": [
+        {
+         "l": "Q1 cheapest",
+         "k": 31,
+         "n": 54
+        },
+        {
+         "l": "Q2",
+         "k": 34,
+         "n": 54
+        },
+        {
+         "l": "Q3",
+         "k": 32,
+         "n": 54
+        },
+        {
+         "l": "Q4 dearest",
+         "k": 39,
+         "n": 54
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "Shared first-class tickets did far better than solo ones.",
+     "text": "First-class passengers on shared tickets survived at 75.6% (n = 119), against 47.4% for solo ticket holders (n = 97). If solo holders had matched, about 27 more would have survived. Shared tickets were often families, and families were often women and children.",
+     "chips": [
+      {
+       "t": "conditional",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Solo first-class ticket holders: observed vs at the shared-ticket rate",
+      "caption": "Hatched = hypothetical.",
+      "o": {
+       "max": 80,
+       "ticks": [
+        0,
+        40,
+        80
+       ],
+       "items": [
+        {
+         "l": "Observed",
+         "v": 46
+        },
+        {
+         "l": "At shared-ticket rate",
+         "v": 73.4,
+         "vl": "≈73",
+         "hatch": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "Splitting a fare equally assumes everyone on a ticket paid the same.",
+     "text": "Dividing by ticket-mates treats a servant and an employer as paying equal shares, and 15 tickets are listed at £0. The per-person result is a better guide than the per-ticket one, but it is still an approximation.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: the equal-share rule misstates what each person paid.",
+       "Rests on: ticket-mates sharing cost evenly and being comparable travellers.",
+       "Would overturn it: a record of who paid, or flags for servants and companions, changing the first-class gradient."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "Count fare per person before calling it wealth.",
+     "text": "Per-ticket fare overstates the link with survival in first class because it mixes price with group size.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "0.19→0.09",
+        "l": "1st-class correlation, ticket → person"
+       },
+       {
+        "v": "28→15 pts",
+        "l": "cheap-to-dear survival gap"
+       },
+       {
+        "v": "75.6%",
+        "l": "survival on shared 1st-class tickets"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Ticket-mates are not always family: servants and companions share tickets too.",
+    "Cabin location would be the next mechanism, but Cabin is 77% missing."
+   ]
+  },
+  {
+   "id": "Q3",
+   "parent": null,
+   "text": "Did travelling with family help?",
+   "scope": [
+    "Survived",
+    "SibSp",
+    "Parch",
+    "Sex"
+   ],
+   "grade": "A",
+   "answer": "Small families did better, large families worse, and most of the gap is about who travelled alone.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Small families did better; large families did worse.",
+     "text": "Passengers in groups of 2–4 survived at 57.9%, solo travellers at 30.4%. Families of 5–7: 20.4%. Families of 8 or more: none of 13.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Survival by family size aboard (%)",
+      "caption": "Family size = 1 + siblings/spouses + parents/children.",
+      "o": {
+       "max": 70,
+       "ticks": [
+        0,
+        20,
+        40,
+        60
+       ],
+       "unit": "%",
+       "items": [
+        {
+         "l": "Alone (537)",
+         "v": 30.4
+        },
+        {
+         "l": "2–4 (292)",
+         "v": 57.9
+        },
+        {
+         "l": "5–7 (49)",
+         "v": 20.4
+        },
+        {
+         "l": "8+ (13)",
+         "v": 0,
+         "vl": "0%",
+         "hot": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "For women, family barely mattered. For men, it doubled survival.",
+     "text": "Women alone: 78.6%; in small families: 80.6%. Men alone: 15.6%; in small families: 32.1%. The male group with family includes boys, which the follow-on below takes apart.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Survival by family size, women vs men (%)",
+      "caption": "",
+      "o": {
+       "la": "Women",
+       "lb": "Men",
+       "unit": "%",
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ],
+       "rows": [
+        {
+         "l": "Alone",
+         "a": 78.6,
+         "b": 15.6
+        },
+        {
+         "l": "2–4",
+         "a": 80.6,
+         "b": 32.1,
+         "hotB": true
+        },
+        {
+         "l": "5–7",
+         "a": 32.1,
+         "b": 4.8
+        },
+        {
+         "l": "8+",
+         "a": 0,
+         "b": 0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Six in ten travelled alone, and most of them were men.",
+     "text": "537 of 891 passengers had no siblings, spouses, parents or children aboard. 76.5% of them were men, the group least likely to survive.",
+     "chips": [
+      {
+       "t": "76.5% of solo travellers male",
+       "kind": "n"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Passengers by family size (count)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "Alone",
+         "v": 537,
+         "hot": true
+        },
+        {
+         "l": "2–4",
+         "v": 292
+        },
+        {
+         "l": "5–7",
+         "v": 49
+        },
+        {
+         "l": "8+",
+         "v": 13
+        }
+       ],
+       "max": 560,
+       "ticks": [
+        0,
+        250,
+        500
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "The Sage family: eleven aboard, no survivors in this file.",
+     "text": "The largest family (11 aboard, 7 in this sample) travelled third class and none survived. 54 of the 62 passengers in families of five or more were third class, so \"large family\" partly means \"third class\".",
+     "chips": [
+      {
+       "t": "signal: exception",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Families of 5+ by class (count)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "1st class",
+         "v": 6
+        },
+        {
+         "l": "2nd class",
+         "v": 2
+        },
+        {
+         "l": "3rd class",
+         "v": 54,
+         "hot": true
+        }
+       ],
+       "max": 60,
+       "ticks": [
+        0,
+        30,
+        60
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Small groups, wide intervals, and family is only a proxy.",
+     "text": "For 8+, n = 13 and the interval runs 0–23%. For 5–7, n = 49 and 11.5–33.6%. SibSp + Parch counts relatives only: servants, friends and companions on shared tickets are invisible.",
+     "chips": [
+      {
+       "t": "proxy measure",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "range",
+      "title": "95% intervals by family size (Wilson)",
+      "caption": "",
+      "o": {
+       "min": 0,
+       "max": 75,
+       "L": 100,
+       "items": [
+        {
+         "l": "Alone",
+         "k": 163,
+         "n": 537
+        },
+        {
+         "l": "2–4",
+         "k": 169,
+         "n": 292
+        },
+        {
+         "l": "5–7",
+         "k": 10,
+         "n": 49
+        },
+        {
+         "l": "8+",
+         "k": 0,
+         "n": 13,
+         "hot": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "If solo travellers had survived like small families, about 148 more would have lived.",
+     "text": "Applying the 2–4 group rate (57.9%) to the 537 solo travellers gives about 311 survivors instead of 163. This ignores that the groups differ in sex, class and age, so it overstates what family itself could do.",
+     "chips": [
+      {
+       "t": "conditional",
+       "kind": "s"
+      },
+      {
+       "t": "confounded",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Solo travellers surviving: observed vs at the 2–4 rate",
+      "caption": "Hatched = hypothetical.",
+      "o": {
+       "max": 350,
+       "ticks": [
+        0,
+        100,
+        200,
+        300
+       ],
+       "items": [
+        {
+         "l": "Observed",
+         "v": 163
+        },
+        {
+         "l": "At 2–4 group rate",
+         "v": 311,
+         "hatch": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "Counting relatives may miss the people who actually travelled together.",
+     "text": "Family size here is siblings, spouses, parents and children only. Friends, servants and companions on one ticket count as solo, which could make solo travellers look different from small groups for the wrong reason.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: 'solo' includes people who were in fact travelling with others.",
+       "Rests on: SibSp + Parch capturing the real travelling party.",
+       "Would overturn it: grouping by ticket instead of by relatives, and the solo versus small-group gap shrinking."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "\"Family helped\" is mostly about who was in the family.",
+     "text": "Read the family effect alongside sex, class and age. The follow-on below shows how much of it they absorb.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "30.4%",
+        "l": "solo travellers"
+       },
+       {
+        "v": "57.9%",
+        "l": "families of 2–4"
+       },
+       {
+        "v": "0 of 13",
+        "l": "families of 8+"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Companions and servants on shared tickets are invisible in the family count.",
+    "Family size aboard is not the same as family size travelling together."
+   ]
+  },
+  {
+   "id": "Q3.1",
+   "parent": "Q3",
+   "text": "How much of the family advantage is simply who was in the family?",
+   "scope": [
+    "Survived",
+    "SibSp",
+    "Parch",
+    "Sex",
+    "Pclass",
+    "Name"
+   ],
+   "grade": "A",
+   "answer": "About two-thirds of the gap is sex mix, and men in families only did better because of the boys among them.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Match the sex mix and two-thirds of the gap closes.",
+     "text": "Solo travellers survived 27.5 points less often than 2–4 families. Reweighting solo travellers to the families’ sex mix leaves a gap of 8.9 points; matching sex and class leaves 5.6.",
+     "chips": [
+      {
+       "t": "standardisation",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Survival gap, solo vs small family (points)",
+      "caption": "Each bar is the gap that remains after matching.",
+      "o": {
+       "L": 170,
+       "items": [
+        {
+         "l": "Observed",
+         "v": 27.5,
+         "vl": "27.5"
+        },
+        {
+         "l": "Matching sex mix",
+         "v": 8.9,
+         "vl": "8.9",
+         "c": "mid"
+        },
+        {
+         "l": "Matching sex + class",
+         "v": 5.6,
+         "vl": "5.6",
+         "c": "mid"
+        }
+       ],
+       "max": 32,
+       "ticks": [
+        0,
+        10,
+        20,
+        30
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "Families were richer in women, first class and children.",
+     "text": "Women made up 53.1% of 2–4 groups against 23.5% of solo travellers. First class: 34.6% against 20.3%. Children under 13: 14.0% against 0.4%.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Who travelled alone vs in a small family (%)",
+      "caption": "Share of each group.",
+      "o": {
+       "la": "Alone",
+       "lb": "2–4 family",
+       "unit": "%",
+       "max": 70,
+       "ticks": [
+        0,
+        25,
+        50
+       ],
+       "rows": [
+        {
+         "l": "Women",
+         "a": 23.5,
+         "b": 53.1
+        },
+        {
+         "l": "First class",
+         "a": 20.3,
+         "b": 34.6
+        },
+        {
+         "l": "Children under 13",
+         "a": 0.4,
+         "b": 14
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Large families were mostly third class and young.",
+     "text": "Families of 5–7 were 83.7% third class and 46.9% children (median age 11). Families of 8 or more were entirely third class.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Female share by family size (%)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "Alone",
+         "v": 23.5,
+         "vl": "23.5%"
+        },
+        {
+         "l": "2–4",
+         "v": 53.1,
+         "vl": "53.1%"
+        },
+        {
+         "l": "5–7",
+         "v": 57.1,
+         "vl": "57.1%"
+        },
+        {
+         "l": "8+",
+         "v": 38.5,
+         "vl": "38.5%"
+        }
+       ],
+       "max": 70,
+       "ticks": [
+        0,
+        25,
+        50
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "Every boy in a small family survived.",
+     "text": "Among the 137 men in 2–4 groups, 22 were boys titled \"Master\", and all 22 survived. Without them, men in small families survived at 19.1% (n = 115), close to the 15.6% of men travelling alone.",
+     "chips": [
+      {
+       "t": "signal: exception",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Men: survival by family situation (%)",
+      "caption": "Rust bar = driven by the 22 boys.",
+      "o": {
+       "max": 40,
+       "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40
+       ],
+       "unit": "%",
+       "items": [
+        {
+         "l": "Alone (411)",
+         "v": 15.6
+        },
+        {
+         "l": "2–4 family, all (137)",
+         "v": 32.1,
+         "hot": true
+        },
+        {
+         "l": "2–4 family, excl. boys (115)",
+         "v": 19.1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Without the boys, the family effect for men is within noise.",
+     "text": "Intervals for men alone (12–19%) and men in small families without boys (13–27%) overlap. Boys are identified from a title string, so a missing or unusual title would hide one.",
+     "chips": [
+      {
+       "t": "title-based",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "range",
+      "title": "Men: 95% intervals",
+      "caption": "Wilson intervals.",
+      "o": {
+       "min": 0,
+       "max": 60,
+       "L": 170,
+       "items": [
+        {
+         "l": "Alone",
+         "k": 64,
+         "n": 411
+        },
+        {
+         "l": "2–4 family, excl. boys",
+         "k": 22,
+         "n": 115
+        },
+        {
+         "l": "2–4 family, all",
+         "k": 44,
+         "n": 137,
+         "hot": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "Give solo travellers a family’s makeup and they would have survived at about 49–52%.",
+     "text": "Reweighting solo travellers’ own rates to the sex mix of 2–4 families gives 49.0%; to sex and class, 52.3%. Families observed: 57.9%. This is arithmetic, not a claim that travelling with others would help.",
+     "chips": [
+      {
+       "t": "conditional",
+       "kind": "s"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Solo travellers: observed vs reweighted (%)",
+      "caption": "Hatched = hypothetical reweighting.",
+      "o": {
+       "max": 70,
+       "ticks": [
+        0,
+        20,
+        40,
+        60
+       ],
+       "unit": "%",
+       "items": [
+        {
+         "l": "Alone, observed",
+         "v": 30.4
+        },
+        {
+         "l": "Family sex mix",
+         "v": 49,
+         "hatch": true
+        },
+        {
+         "l": "Family sex + class",
+         "v": 52.3,
+         "hatch": true
+        },
+        {
+         "l": "2–4, observed",
+         "v": 57.9
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "Reweighting only removes the differences we measured.",
+     "text": "Matching sex and class leaves a 5.6-point gap, which could be a real family effect or something unmeasured, such as ticket-mates or location. The result is about what is left after these variables, not a proof of cause.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: the remaining 5.6 points may reflect variables outside the file.",
+       "Rests on: sex, class and age covering the main confounders.",
+       "Would overturn it: adding a variable such as location or ticket-mates and the residual gap growing or vanishing."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "Family is a proxy for sex, class and age.",
+     "text": "Keep those in any model of survival; family size adds little once they are in.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "68%",
+        "l": "of the gap is sex mix"
+       },
+       {
+        "v": "80%",
+        "l": "is sex + class mix"
+       },
+       {
+        "v": "22 of 22",
+        "l": "boys in small families survived"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Unrelated people on the same ticket are counted as solo travellers here.",
+    "Age is missing for 20% of passengers, so the number of boys is a lower bound."
+   ]
+  },
+  {
+   "id": "Q4",
+   "parent": null,
+   "text": "Did the port of embarkation matter?",
+   "scope": [
+    "Survived",
+    "Embarked",
+    "Pclass"
+   ],
+   "grade": "A",
+   "answer": "Cherbourg passengers survived most, mostly because of class mix, but not entirely.",
+   "beats": [
+    {
+     "facet": "Answer",
+     "head": "Cherbourg 55.4%, Queenstown 39.0%, Southampton 33.7%.",
+     "text": "Survival differed by port of embarkation by more than 20 points.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Survival by port (%)",
+      "caption": "C = Cherbourg, Q = Queenstown, S = Southampton.",
+      "o": {
+       "items": [
+        {
+         "l": "Cherbourg (168)",
+         "v": 55.4,
+         "vl": "55.4%"
+        },
+        {
+         "l": "Queenstown (77)",
+         "v": 39,
+         "vl": "39.0%"
+        },
+        {
+         "l": "Southampton (644)",
+         "v": 33.7,
+         "vl": "33.7%"
+        }
+       ],
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ],
+       "ref": {
+        "v": 38.4,
+        "t": "overall"
+       }
+      }
+     }
+    },
+    {
+     "facet": "Evidence",
+     "head": "Class mix explains part of it, not all.",
+     "text": "Within first class, Cherbourg 69.4% vs Southampton 58.3%. Within third, 37.9% vs 19.0%.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "pairs",
+      "title": "Cherbourg vs Southampton within class (%)",
+      "caption": "",
+      "o": {
+       "la": "Cherbourg",
+       "lb": "Southampton",
+       "unit": "%",
+       "max": 100,
+       "ticks": [
+        0,
+        50,
+        100
+       ],
+       "rows": [
+        {
+         "l": "1st class",
+         "a": 69.4,
+         "b": 58.3
+        },
+        {
+         "l": "2nd class",
+         "a": 52.9,
+         "b": 46.3
+        },
+        {
+         "l": "3rd class",
+         "a": 37.9,
+         "b": 19,
+         "hotB": true
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Context",
+     "head": "Half of Cherbourg’s passengers were first class.",
+     "text": "First-class share: Cherbourg 50.6%, Southampton 19.7%, Queenstown 2.6% (93.5% of Queenstown passengers were third class).",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "First-class share by port (%)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "Cherbourg",
+         "v": 50.6,
+         "vl": "50.6%"
+        },
+        {
+         "l": "Southampton",
+         "v": 19.7,
+         "vl": "19.7%"
+        },
+        {
+         "l": "Queenstown",
+         "v": 2.6,
+         "vl": "2.6%"
+        }
+       ],
+       "max": 60,
+       "ticks": [
+        0,
+        30,
+        60
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Anomalies & outliers",
+     "head": "Two passengers with no port.",
+     "text": "Both are on ticket 113572, first class, £80, and both survived. Imputing a port for them, common practice, would nudge first-class port rates.",
+     "chips": [
+      {
+       "t": "2 missing",
+       "kind": "d"
+      }
+     ],
+     "visual": {
+      "kind": "chart",
+      "type": "hbars",
+      "title": "Passengers by port (count)",
+      "caption": "",
+      "o": {
+       "items": [
+        {
+         "l": "Southampton",
+         "v": 644
+        },
+        {
+         "l": "Cherbourg",
+         "v": 168
+        },
+        {
+         "l": "Queenstown",
+         "v": 77
+        },
+        {
+         "l": "Missing",
+         "v": 2,
+         "hot": true
+        }
+       ],
+       "max": 700,
+       "ticks": [
+        0,
+        350,
+        700
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Uncertainty & data issues",
+     "head": "Queenstown is small.",
+     "text": "Queenstown: n = 77. Its first- and second-class groups have 2 and 3 passengers, too few to read.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "range",
+      "title": "95% intervals by port (Wilson)",
+      "caption": "",
+      "o": {
+       "min": 0,
+       "max": 75,
+       "L": 120,
+       "items": [
+        {
+         "l": "Cherbourg",
+         "k": 93,
+         "n": 168
+        },
+        {
+         "l": "Queenstown",
+         "k": 30,
+         "n": 77
+        },
+        {
+         "l": "Southampton",
+         "k": 217,
+         "n": 644
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Counterfactual",
+     "head": "Give Southampton Cherbourg’s class mix: 41.6%.",
+     "text": "Reweighting Southampton’s class-specific rates to Cherbourg’s class mix gives 41.6%, closing about 36% of the 21.7-point gap. The rest is unexplained.",
+     "chips": [],
+     "visual": {
+      "kind": "chart",
+      "type": "vbars",
+      "title": "Southampton: observed vs at Cherbourg class mix (%)",
+      "caption": "Hatched = hypothetical.",
+      "o": {
+       "max": 60,
+       "ticks": [
+        0,
+        20,
+        40,
+        60
+       ],
+       "unit": "%",
+       "items": [
+        {
+         "l": "S observed",
+         "v": 33.7
+        },
+        {
+         "l": "S at C class mix",
+         "v": 41.6,
+         "hatch": true
+        },
+        {
+         "l": "C observed",
+         "v": 55.4
+        }
+       ]
+      }
+     }
+    },
+    {
+     "facet": "Challenge",
+     "head": "Class mix explains part of the port gap, so what is left is open.",
+     "text": "Reweighting to Cherbourg's class mix closes about 36% of the 21.7-point gap, leaving roughly two-thirds unexplained. That remainder could be sex mix, small groups or something else, and this answer does not say which.",
+     "chips": [
+      {
+       "t": "Reflection · from the framework",
+       "kind": "x"
+      }
+     ],
+     "visual": {
+      "kind": "notes",
+      "title": "THE CHALLENGE",
+      "items": [
+       "Objection: 'mostly class' may overstate a partial reweighting.",
+       "Rests on: class being the main driver, tested without sex.",
+       "Would overturn it: adding sex to the reweighting and the unexplained part of the gap changing sharply, as the open thread suggests."
+      ]
+     }
+    },
+    {
+     "facet": "What this changes",
+     "head": "Port is mostly a proxy.",
+     "text": "Read port as class and sex mix, not as a cause.",
+     "chips": [],
+     "visual": {
+      "kind": "take",
+      "tiles": [
+       {
+        "v": "21.7 pts",
+        "l": "C vs S gap"
+       },
+       {
+        "v": "~36%",
+        "l": "explained by class mix"
+       },
+       {
+        "v": "2",
+        "l": "passengers with no port"
+       }
+      ]
+     }
+    }
+   ],
+   "open": [
+    "Add sex to the reweighting to see how much of the remaining gap it explains."
+   ]
+  }
+ ]
+}
